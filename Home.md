@@ -1,2 +1,2 @@
-IBM Integration Bus - Notes
+IBM Integration Bus - Notes  
 IBM INtegration Bus - Handy Commands
