@@ -1,8 +1,8 @@
 ### IIB Notes
 * Elements of message broker the logical message tree are
   * Message
-  * LocalEnvironment
-  * Environment
+  * LocalEnvironment - Available within same request. Life is same as life of request.
+  * Environment - Available within thread. Life is same as life of thread.
   * ExceptionList
 * Default message domain for all input nodes is BLOB.
 * Message tree when using HTTP Input node and default parser.
