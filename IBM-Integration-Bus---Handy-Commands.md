@@ -221,10 +221,15 @@
   CATALOG DATABASE DBNAME AS DBALIAS AT NODE NODENAME
   ```
 
-* Commands Used to request certificates for New test Environment Load balancer
+* Commands used to request certificates for New test Environment Load balancer
   ```
   /root/mqsi/jre16/bin/keytool -genkey -alias cert_alias -keyalg RSA -keystore keystore.jks -keysize 2048 
   /root/mqsi/jre16/bin/keytool -certreq -alias cert_alias -keystore keystore.jks -file file.csr 
   /root/mqsi/jre16/bin/keytool -v -importkeystore -srckeystore keystore.jks -srcalias src_alias -destkeystore dst_keystore.p12 -deststoretype PKCS12 
   openssl pkcs12 -in keystore.p12 -out private_key.pem
+  ```
+
+* Add datasource to connect to database from ESQL code on Windows environment.
+  ```
+  https://www-01.ibm.com/support/knowledgecenter/SSMKHH_9.0.0/com.ibm.etools.mft.doc/ah14442_.htm
   ```
