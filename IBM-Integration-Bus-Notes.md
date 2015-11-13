@@ -1,4 +1,3 @@
-### IIB Notes
 * Elements of message broker the logical message tree are
   * Message
   * LocalEnvironment - Available within same request. Life is same as life of request.
