@@ -232,5 +232,7 @@
 * Add data source to connect to database from ESQL code on Windows environment.  
 [IBM Integration Bus v9](https://www-01.ibm.com/support/knowledgecenter/SSMKHH_9.0.0/com.ibm.etools.mft.doc/ah14442_.htm)  
 [IBM Integration Bus v10](http://www-01.ibm.com/support/knowledgecenter/SSMKHH_10.0.0/com.ibm.etools.mft.doc/ah14442_.htm)   
+* Auditing and Logging Using Monitoring Events In IBM Integration Bus\Message Broker  
+<https://www.ibm.com/developerworks/community/blogs/546b8634-f33d-4ed5-834e-e7411faffc7a/entry/auditing_and_logging_messages_using_events_in_ibm_integration_bus_message_broker>  
 * View Monitoring events Via IBM Integration Bus Web UI  
 <https://www.ibm.com/developerworks/community/blogs/546b8634-f33d-4ed5-834e-e7411faffc7a/entry/view_monitoring_events_via_ibm_integration_bus_web_ui>
