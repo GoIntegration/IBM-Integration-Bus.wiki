@@ -230,6 +230,4 @@
   ```
 
 * Add datasource to connect to database from ESQL code on Windows environment.
-  ```
-  https://www-01.ibm.com/support/knowledgecenter/SSMKHH_9.0.0/com.ibm.etools.mft.doc/ah14442_.htm
-  ```
+[IIB9](https://www-01.ibm.com/support/knowledgecenter/SSMKHH_9.0.0/com.ibm.etools.mft.doc/ah14442_.htm)
