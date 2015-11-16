@@ -229,5 +229,6 @@
   openssl pkcs12 -in keystore.p12 -out private_key.pem
   ```
 
-* Add datasource to connect to database from ESQL code on Windows environment.
-[IIB9](https://www-01.ibm.com/support/knowledgecenter/SSMKHH_9.0.0/com.ibm.etools.mft.doc/ah14442_.htm)
+* Add data source to connect to database from ESQL code on Windows environment.
+[IBM Integration Bus v9](https://www-01.ibm.com/support/knowledgecenter/SSMKHH_9.0.0/com.ibm.etools.mft.doc/ah14442_.htm)
+[IBM Integration Bus v9](http://www-01.ibm.com/support/knowledgecenter/SSMKHH_10.0.0/com.ibm.etools.mft.doc/ah14442_.htm)
