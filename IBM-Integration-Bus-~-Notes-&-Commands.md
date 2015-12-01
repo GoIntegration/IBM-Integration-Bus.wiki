@@ -1,13 +1,23 @@
-* List deployed objects on message broker
-  ```
-  mqsilist -r
-  ```
-
-* Restart message broker
-  ``` 
-  mqsistop <broker>
-  mqsistart <broker>
-  ```
+### Start and Stop Commands  
+* Message Broker  
+```bash 
+mqsistop <broker>
+mqsistart <broker>
+```
+* Execution Group
+```bash
+mqsistopmsgflow <broker> -e <execution_group>
+mqsistartmsgflow <broker> -e <execution_group>
+```
+* Message Flow
+```bash
+mqsistopmsgflow <broker> -e <execution_group> -m <message_flow>
+mqsistartmsgflow <broker> -e <execution_group> -m <message_flow>
+```
+### Display Configuration Commands
+```bash
+mqsilist -r 
+```
 
 * Deploy a BAR file
   ```
