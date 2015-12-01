@@ -1,18 +1,3 @@
-### Start/Stop Commands  
-```bash
-# Message broker  
-mqsistop <broker>
-mqsistart <broker>
-
-# Execution group
-mqsistopmsgflow <broker> -e <execution_group>
-mqsistartmsgflow <broker> -e <execution_group>
-
-# Message flow
-mqsistopmsgflow <broker> -e <execution_group> -m <message_flow>
-mqsistartmsgflow <broker> -e <execution_group> -m <message_flow>
-```
-
 ### Display Configuration Commands
 ```bash
 # List deployed objects
@@ -94,6 +79,18 @@ keytool -list -v -keystore "<keystore file>"
 
 ### Change Configuration Commands
 ```bash
+# Message broker  
+mqsistop <broker>
+mqsistart <broker>
+
+# Execution group
+mqsistopmsgflow <broker> -e <execution_group>
+mqsistartmsgflow <broker> -e <execution_group>
+
+# Message flow
+mqsistopmsgflow <broker> -e <execution_group> -m <message_flow>
+mqsistartmsgflow <broker> -e <execution_group> -m <message_flow>
+
 # Deploy a BAR file
 mqsideploy <broker> -e <execution_group> -a <bar_file>
 
