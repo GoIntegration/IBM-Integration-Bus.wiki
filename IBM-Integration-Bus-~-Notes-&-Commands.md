@@ -75,7 +75,7 @@ rmsock <socket id> tcpcb
 # Maximum number of processes per user AIX
 lsattr -El sys0
 ```
-* * Articles on memory utilization
+ * Articles on memory utilization  
 <https://www.ibm.com/developerworks/community/blogs/aixpert/entry/aix_memory_usage_or_who_is_using_the_memory_and_how20?lang=en>
 
 ### Change Configuration Commands
