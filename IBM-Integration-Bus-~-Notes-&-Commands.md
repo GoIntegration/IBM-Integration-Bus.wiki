@@ -1,4 +1,5 @@
 ### Display Configuration Commands
+* Message Broker
 ```bash
 # List deployed objects
 mqsilist -r
@@ -39,6 +40,14 @@ mqsireportproperties "<Broker> -o ComIbmJVMManager -a -e <ExecutionGroup>"
 # Security Profile Properties 
 mqsireportproperties "<Broker> -c SecurityProfiles -o <Security Profile Name> -r"
 
+# Broker trust store file location 
+/root/mqsi/jre16/lib/security/cacerts 
+
+# List Certificates in Key Store 
+keytool -list -v -keystore "<keystore file>" 
+```
+* Operating System
+```bash
 # OS Version
 oslevel -s
 
@@ -52,8 +61,6 @@ vmstat -Iwt 2 30
 iostat -Dl 
 vmstat -s	
 
-https://www.ibm.com/developerworks/community/blogs/aixpert/entry/aix_memory_usage_or_who_is_using_the_memory_and_how20?lang=en 
-	
 # List details of all volume groups with lsvg on AIX
 lsvg 
 lsvg -li 
@@ -68,26 +75,20 @@ rmsock <socket id> tcpcb
 # Maximum number of processes per user AIX
 lsattr -El sys0
 
-# Certificate Related Commands
-# List Certificates in Key Store 
-keytool -list -v -keystore "<keystore file>" 
-  
-# Broker trust store file location 
-/root/mqsi/jre16/lib/security/cacerts 
-
+https://www.ibm.com/developerworks/community/blogs/aixpert/entry/aix_memory_usage_or_who_is_using_the_memory_and_how20?lang=en 
 ```
 
 ### Change Configuration Commands
 ```bash
-# Message broker  
+# Start/Stop Message broker  
 mqsistop <broker>
 mqsistart <broker>
 
-# Execution group
+# Start/Stop Execution group
 mqsistopmsgflow <broker> -e <execution_group>
 mqsistartmsgflow <broker> -e <execution_group>
 
-# Message flow
+# Start/Stop Message flow
 mqsistopmsgflow <broker> -e <execution_group> -m <message_flow>
 mqsistartmsgflow <broker> -e <execution_group> -m <message_flow>
 
@@ -144,8 +145,6 @@ keytool -genkey -alias <alias_name> -keyalg RSA -keystore "/root/mqsi/jre16/lib/
 # Generate CSR 
 keytool -certreq -alias <alias_name> -keystore "/root/mqsi/jre16/lib/security/cacerts" -file name.csr 
 
-# Send name.csr to CA for generating the certs. 
-	
 # Convert p12 format to pem format Key Store and Private key conversion from p12 to pem
 /root/mqsi/jre16/bin/keytool -v -importkeystore -srckeystore keystore.jks -srcalias client -destkeystore myp12file.p12 -deststoretype PKCS12 
 openssl pkcs12 -in <File_Name>.p12 -out <File_Name>.pem 
@@ -157,28 +156,22 @@ openssl pkcs12 -in <File_Name>.p12 -out <File_Name>.pem
 /root/mqsi/jre16/bin/keytool -delete -alias <alias> -keystore "/root/mqsi/jre16/lib/security/cacerts"
 ```
 
-* Catalog DB2 Servers on Desktop
-  ```
-  CATALOG TCPIP NODE NODENAME REMOTE HOST_DNS SERVER PORT 
-  CATALOG DATABASE DBNAME AS DBALIAS AT NODE NODENAME
-  ```
-
-* Commands used to request certificates for New test Environment Load balancer
-  ```
-  /root/mqsi/jre16/bin/keytool -genkey -alias cert_alias -keyalg RSA -keystore keystore.jks -keysize 2048 
-  /root/mqsi/jre16/bin/keytool -certreq -alias cert_alias -keystore keystore.jks -file file.csr 
-  /root/mqsi/jre16/bin/keytool -v -importkeystore -srckeystore keystore.jks -srcalias src_alias -destkeystore dst_keystore.p12 -deststoretype PKCS12 
-  openssl pkcs12 -in keystore.p12 -out private_key.pem
-  ```
+* Database related commands
+```bash
+# Catalog DB2 database on client machine
+CATALOG TCPIP NODE NODENAME REMOTE HOST_DNS SERVER PORT 
+CATALOG DATABASE DBNAME AS DBALIAS AT NODE NODENAME
+```
 
 * Add data source to connect to database from ESQL code on Windows environment.  
 [IBM Integration Bus v9](https://www-01.ibm.com/support/knowledgecenter/SSMKHH_9.0.0/com.ibm.etools.mft.doc/ah14442_.htm)  
 [IBM Integration Bus v10](http://www-01.ibm.com/support/knowledgecenter/SSMKHH_10.0.0/com.ibm.etools.mft.doc/ah14442_.htm)   
+
 * Auditing and Logging Using Monitoring Events In IBM Integration Bus\Message Broker  
 <https://www.ibm.com/developerworks/community/blogs/546b8634-f33d-4ed5-834e-e7411faffc7a/entry/auditing_and_logging_messages_using_events_in_ibm_integration_bus_message_broker>  
+
 * View Monitoring events Via IBM Integration Bus Web UI  
 <https://www.ibm.com/developerworks/community/blogs/546b8634-f33d-4ed5-834e-e7411faffc7a/entry/view_monitoring_events_via_ibm_integration_bus_web_ui>
-
 
 * Procedure to take a user or service trace of message flow at an integration server or execution group level
   http://www-01.ibm.com/support/docview.wss?uid=swg21177321 
@@ -187,4 +180,4 @@ openssl pkcs12 -in <File_Name>.p12 -out <File_Name>.pem
   * Take backup of /root/mqsi/jplugin directory 
   * Take backup of /var/mqsi/odbc/odbc.ini 
   * Take backup of /root/mqsi/jre16/lib/security/cacerts 
-  * Take backup of broker configuration (mqsibackupbroker) 
+  * Take backup of broker configuration (mqsibackupbroker)
