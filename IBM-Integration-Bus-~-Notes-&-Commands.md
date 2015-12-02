@@ -59,6 +59,7 @@ mqsicreateconfigurableservice <BROKER> -c JDBCProviders -o <Datasource> -n conne
 
 # Create JDBC security identity to access databse
 mqsisetdbparms <Broker> -n jdbc::<SecurityIdentity> -u <userid> -p <password>
+
 ```
 
 * Operating System
