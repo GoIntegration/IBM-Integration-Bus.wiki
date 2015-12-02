@@ -46,6 +46,21 @@ mqsireportproperties "<Broker> -c SecurityProfiles -o <Security Profile Name> -r
 # List Certificates in Key Store 
 keytool -list -v -keystore "<keystore file>" 
 ```
+* Setting up a JDBC provider for type 4 connections
+```bash
+# List available JDBCProvider  services
+mqsireportproperties <Broker> -c JDBCProviders -a -o AllReportableEntityNames
+
+# View the contents of the relevant JDBCProvider service definition
+mqsireportproperties <Broker> -c JDBCProviders -o <JDBCProvider Service Name> -r
+
+# Create JDBCProvider
+mqsicreateconfigurableservice <BROKER> -c JDBCProviders -o <Datasource> -n connectionUrlFormat,connectionUrlFormatAttr1,description,jarsURL,portNumber,serverName,type4DatasourceClassName,type4DriverClassName -v "jdbc:oracle:thin:[user]/[password]@[serverName]:[portNumber]/[connectionUrlFormatAttr1], <Database Name>,<Description>,<Jar path>,1521, <Host Name>,oracle.jdbc.xa.client.OracleXADataSource,oracle.jdbc.OracleDriver"
+
+# Create JDBC security identity to access databse
+mqsisetdbparms <Broker> -n jdbc::<SecurityIdentity> -u <userid> -p <password>
+```
+
 * Operating System
 ```bash
 # OS Version
