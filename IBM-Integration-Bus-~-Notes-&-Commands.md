@@ -55,10 +55,13 @@ mqsireportproperties <Broker> -c JDBCProviders -a -o AllReportableEntityNames
 mqsireportproperties <Broker> -c JDBCProviders -o <JDBCProvider Service Name> -r
 
 # Create JDBCProvider
-mqsicreateconfigurableservice <BROKER> -c JDBCProviders -o <Datasource> -n connectionUrlFormat,connectionUrlFormatAttr1,description,jarsURL,portNumber,serverName,type4DatasourceClassName,type4DriverClassName -v "jdbc:oracle:thin:[user]/[password]@[serverName]:[portNumber]/[connectionUrlFormatAttr1], <Database Name>,<Description>,<Jar path>,1521, <Host Name>,oracle.jdbc.xa.client.OracleXADataSource,oracle.jdbc.OracleDriver"
+mqsicreateconfigurableservice <BROKER> -c JDBCProviders -o <Provider Name> -n connectionUrlFormat,connectionUrlFormatAttr1,description,jarsURL,portNumber,serverName,type4DatasourceClassName,type4DriverClassName -v "jdbc:oracle:thin:[user]/[password]@[serverName]:[portNumber]/[connectionUrlFormatAttr1], <Database Name>,<Description>,<Jar path>,1521, <Host Name>,oracle.jdbc.xa.client.OracleXADataSource,oracle.jdbc.OracleDriver"
 
 # Create JDBC security identity to access databse
 mqsisetdbparms <Broker> -n jdbc::<SecurityIdentity> -u <userid> -p <password>
+
+# Associate security identity with JDBCProvider
+mqsichangeproperties IB9NODE -c JDBCProviders -o PVPDBj -n securityIdentity -v <SecurityIdentity>
 
 ```
 
