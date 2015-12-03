@@ -1,51 +1,50 @@
-### Display Configuration Commands
-* Message Broker
-```bash
-# List deployed objects
-mqsilist -r
+#### Message Broker ####
 
-# List all message flows with execution group
-mqsilist -r | grep "Message flow" | awk -F\' ' { print $4" "$2 }'
-
-# Message broker logs - JVM standard out and err logs
-/var/mqsi/mqsi/components/<broker>/<eg_uid>/stdout 
-/var/mqsi/mqsi/components/<broker>/<eg_uid>/stderr 
+    # List deployed objects
+    mqsilist -r
     
-# Check execution group start times
-grep "Execution group started" /var/mqsi/mqsi/components/<broker>/<eg_uid>/stdout 
+    # List all message flows with execution group
+    mqsilist -r | grep "Message flow" | awk -F\' ' { print $4" "$2 }'
+    
+    # Message broker logs - JVM standard out and err logs
+    /var/mqsi/mqsi/components/<broker>/<eg_uid>/stdout 
+    /var/mqsi/mqsi/components/<broker>/<eg_uid>/stderr 
+    
+    # Check execution group start times
+    grep "Execution group started" /var/mqsi/mqsi/components/<broker>/<eg_uid>/stdout 
+    
+    # HTTP and HTTPS connector properties
+    mqsireportproperties <Broker> -b httplistener -o AllReportableEntityNames -a 
+    mqsireportproperties <Broker> -b httplistener -o HTTPListener -a 
+    mqsireportproperties <Broker> -b httplistener -o HTTPSConnector  -a 
+    
+    # Broker Registry Parameters 
+    mqsireportproperties "<Broker> -o BrokerRegistry -r"
+    
+    # All Reportable Entities 
+    mqsireportproperties "<Broker> -e <Execution Group> -o AllReportableEntityNames -r" 
+    
+    # HTTP Listener Properties At Broker Level 
+    mqsireportproperties "<Broker> -b httplistener -o AllReportableEntityNames -r"
+    
+    # HTTP Connector Properties At Execution Group Level 
+    mqsireportproperties "<Broker> -e <ExecutionGroup> -o HTTPConnector -r"
+    
+    # HTTPS Connector Properties At Execution Group Level
+    mqsireportproperties "<Broker> -e <ExecutionGroup> -o HTTPSConnector -r"
+    
+    # JVM Properties 
+    mqsireportproperties "<Broker> -o ComIbmJVMManager -a -e <ExecutionGroup>"
+    
+    # Security Profile Properties 
+    mqsireportproperties "<Broker> -c SecurityProfiles -o <Security Profile Name> -r"
+    
+    # Broker trust store file location 
+    /root/mqsi/jre16/lib/security/cacerts 
+    
+    # List Certificates in Key Store 
+    keytool -list -v -keystore "<keystore file>" 
 
-# HTTP and HTTPS connector properties
-mqsireportproperties <Broker> -b httplistener -o AllReportableEntityNames -a 
-mqsireportproperties <Broker> -b httplistener -o HTTPListener -a 
-mqsireportproperties <Broker> -b httplistener -o HTTPSConnector  -a 
-
-# Broker Registry Parameters 
-mqsireportproperties "<Broker> -o BrokerRegistry -r"
-
-# All Reportable Entities 
-mqsireportproperties "<Broker> -e <Execution Group> -o AllReportableEntityNames -r" 
-
-# HTTP Listener Properties At Broker Level 
-mqsireportproperties "<Broker> -b httplistener -o AllReportableEntityNames -r"
-
-# HTTP Connector Properties At Execution Group Level 
-mqsireportproperties "<Broker> -e <ExecutionGroup> -o HTTPConnector -r"
-
-# HTTPS Connector Properties At Execution Group Level
-mqsireportproperties "<Broker> -e <ExecutionGroup> -o HTTPSConnector -r"
-
-# JVM Properties 
-mqsireportproperties "<Broker> -o ComIbmJVMManager -a -e <ExecutionGroup>"
-
-# Security Profile Properties 
-mqsireportproperties "<Broker> -c SecurityProfiles -o <Security Profile Name> -r"
-
-# Broker trust store file location 
-/root/mqsi/jre16/lib/security/cacerts 
-
-# List Certificates in Key Store 
-keytool -list -v -keystore "<keystore file>" 
-```
 * Setting up a JDBC provider for type 4 connections
 ```bash
 # List available JDBCProvider  services
