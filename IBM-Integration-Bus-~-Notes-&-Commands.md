@@ -49,19 +49,21 @@ keytool -list -v -keystore "<keystore file>"
 * Setting up a JDBC provider for type 4 connections
 ```bash
 # List available JDBCProvider  services
-mqsireportproperties <Broker> -c JDBCProviders -a -o AllReportableEntityNames
+mqsireportproperties IB9NODE -c JDBCProviders -a -o AllReportableEntityNames
 
 # View the contents of the relevant JDBCProvider service definition
-mqsireportproperties <Broker> -c JDBCProviders -o <JDBCProvider Service Name> -r
+mqsireportproperties IB9NODE -c JDBCProviders -o JDBCProviderServiceName -r
 
 # Create JDBCProvider
-mqsicreateconfigurableservice <BROKER> -c JDBCProviders -o <Provider Name> -n connectionUrlFormat,connectionUrlFormatAttr1,description,jarsURL,portNumber,serverName,type4DatasourceClassName,type4DriverClassName -v "jdbc:oracle:thin:[user]/[password]@[serverName]:[portNumber]/[connectionUrlFormatAttr1], <Database Name>,<Description>,<Jar path>,1521, <Host Name>,oracle.jdbc.xa.client.OracleXADataSource,oracle.jdbc.OracleDriver"
+mqsideleteconfigurableservice IB9NODE -c JDBCProviders -o JDBCProviderServiceName 
+
+mqsicreateconfigurableservice IB9NODE -c JDBCProviders -o JDBCProviderServiceName -n connectionUrlFormat,connectionUrlFormatAttr1,description,jarsURL,portNumber,serverName,type4DatasourceClassName,type4DriverClassName -v "jdbc:oracle:thin:[user]/[password]@[serverName]:[portNumber]/[connectionUrlFormatAttr1], <Database Name>,<Description>,<Jar path>,1521, <Host Name>,oracle.jdbc.xa.client.OracleXADataSource,oracle.jdbc.OracleDriver"
 
 # Create JDBC security identity to access databse
-mqsisetdbparms <Broker> -n jdbc::<SecurityIdentity> -u <userid> -p <password>
+mqsisetdbparms IB9NODE -n jdbc::mySecurityIdentity -u userid -p password
 
 # Associate security identity with JDBCProvider
-mqsichangeproperties IB9NODE -c JDBCProviders -o PVPDBj -n securityIdentity -v <SecurityIdentity>
+mqsichangeproperties IB9NODE -c JDBCProviders -o JDBCProviderServiceName -n securityIdentity -v <SecurityIdentity>
 
 ```
 
