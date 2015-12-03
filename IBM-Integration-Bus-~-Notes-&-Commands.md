@@ -1,43 +1,49 @@
-#### Message Broker ####
-
+#### Basic Message Broker Commands ####
+    # Start/Stop Message broker
+    mqsistop IB9NODE
+    mqsistart IB9NODE
+    
     # List deployed objects
     mqsilist -r
     
     # List all message flows with execution group
     mqsilist -r | grep "Message flow" | awk -F\' ' { print $4" "$2 }'
     
-    # Message broker logs - JVM standard out and err logs
-    /var/mqsi/mqsi/components/<broker>/<eg_uid>/stdout 
-    /var/mqsi/mqsi/components/<broker>/<eg_uid>/stderr 
-    
     # Check execution group start times
-    grep "Execution group started" /var/mqsi/mqsi/components/<broker>/<eg_uid>/stdout 
+    grep "Execution group started" /var/mqsi/mqsi/components/IB9NODE/<eg_uid>/stdout
     
-    # HTTP and HTTPS connector properties
-    mqsireportproperties <Broker> -b httplistener -o AllReportableEntityNames -a 
-    mqsireportproperties <Broker> -b httplistener -o HTTPListener -a 
-    mqsireportproperties <Broker> -b httplistener -o HTTPSConnector  -a 
+#### Message Broker Logs ####
+    # JVM standard out and err logs
+    /var/mqsi/mqsi/components/IB9NODE/<eg_uid>/stdout 
+    /var/mqsi/mqsi/components/IB9NODE/<eg_uid>/stderr 
+    
+#### List Message Broker Environment
+    # HTTP Listener properties
+    mqsireportproperties IB9NODE -b httplistener -o AllReportableEntityNames -a
+    mqsireportproperties IB9NODE -b httplistener -o HTTPListener -a
+    mqsireportproperties IB9NODE -b httplistener -o HTTPConnector -a
+    mqsireportproperties IB9NODE -b httplistener -o HTTPSConnector -a
     
     # Broker Registry Parameters 
-    mqsireportproperties "<Broker> -o BrokerRegistry -r"
+    mqsireportproperties "IB9NODE -o BrokerRegistry -r"
     
     # All Reportable Entities 
-    mqsireportproperties "<Broker> -e <Execution Group> -o AllReportableEntityNames -r" 
+    mqsireportproperties "IB9NODE -e <Execution Group> -o AllReportableEntityNames -r" 
     
     # HTTP Listener Properties At Broker Level 
-    mqsireportproperties "<Broker> -b httplistener -o AllReportableEntityNames -r"
+    mqsireportproperties "IB9NODE -b httplistener -o AllReportableEntityNames -r"
     
     # HTTP Connector Properties At Execution Group Level 
-    mqsireportproperties "<Broker> -e <ExecutionGroup> -o HTTPConnector -r"
+    mqsireportproperties "IB9NODE -e <ExecutionGroup> -o HTTPConnector -r"
     
     # HTTPS Connector Properties At Execution Group Level
-    mqsireportproperties "<Broker> -e <ExecutionGroup> -o HTTPSConnector -r"
+    mqsireportproperties "IB9NODE -e <ExecutionGroup> -o HTTPSConnector -r"
     
     # JVM Properties 
-    mqsireportproperties "<Broker> -o ComIbmJVMManager -a -e <ExecutionGroup>"
+    mqsireportproperties "IB9NODE -o ComIbmJVMManager -a -e <ExecutionGroup>"
     
     # Security Profile Properties 
-    mqsireportproperties "<Broker> -c SecurityProfiles -o <Security Profile Name> -r"
+    mqsireportproperties "IB9NODE -c SecurityProfiles -o <Security Profile Name> -r"
     
     # Broker trust store file location 
     /root/mqsi/jre16/lib/security/cacerts 
@@ -45,115 +51,115 @@
     # List Certificates in Key Store 
     keytool -list -v -keystore "<keystore file>" 
 
-* Setting up a JDBC provider for type 4 connections
-```bash
-# List available JDBCProvider  services
-mqsireportproperties IB9NODE -c JDBCProviders -a -o AllReportableEntityNames
+#### Setting up a JDBC provider for type 4 connections ####
 
-# View the contents of the relevant JDBCProvider service definition
-mqsireportproperties IB9NODE -c JDBCProviders -o JDBCProviderServiceName -r
+    # List available JDBCProvider  services
+    mqsireportproperties IB9NODE -c JDBCProviders -a -o AllReportableEntityNames
+    
+    # View the contents of the relevant JDBCProvider service definition
+    mqsireportproperties IB9NODE -c JDBCProviders -o JDBCProviderServiceName -r
+    
+    # Create JDBCProvider
+    mqsideleteconfigurableservice IB9NODE -c JDBCProviders -o JDBCProviderServiceName 
+    
+    mqsicreateconfigurableservice IB9NODE -c JDBCProviders -o JDBCProviderServiceName -n connectionUrlFormat,connectionUrlFormatAttr1,description,jarsURL,portNumber,serverName,type4DatasourceClassName,type4DriverClassName -v "jdbc:oracle:thin:[user]/[password]@[serverName]:[portNumber]/[connectionUrlFormatAttr1], <Database Name>,<Description>,<Jar path>,1521, <Host Name>,oracle.jdbc.xa.client.OracleXADataSource,oracle.jdbc.OracleDriver"
+    
+    # Create JDBC security identity to access databse
+    mqsisetdbparms IB9NODE -n jdbc::mySecurityIdentity -u userid -p password
+    
+    # Associate security identity with JDBCProvider
+    mqsichangeproperties IB9NODE -c JDBCProviders -o JDBCProviderServiceName -n securityIdentity -v <SecurityIdentity>
 
-# Create JDBCProvider
-mqsideleteconfigurableservice IB9NODE -c JDBCProviders -o JDBCProviderServiceName 
+#### Operating System ####
+    
+    # OS Version
+    oslevel -s
+    
+    # CPU/Memory Related Commands
+    lparstat 
+    lparstat -i 
+    prtconf 
+    lsconf 
+    nmon 
+    vmstat -Iwt 2 30 
+    iostat -Dl 
+    vmstat -s	
+    
+    # List details of all volume groups with lsvg on AIX
+    lsvg 
+    lsvg -li 
+      
+    # Operating System Logs Viewing the general system error log (AIX) 
+    errpt -a | more 
+      
+    # Find out Process Listening on a port
+    netstat -Aan | grep <port>  
+	
+	# First part of the result is socket id. Run following command with socket id 
+    rmsock <socket id> tcpcb 
+      
+    # Maximum number of processes per user AIX
+    lsattr -El sys0
 
-mqsicreateconfigurableservice IB9NODE -c JDBCProviders -o JDBCProviderServiceName -n connectionUrlFormat,connectionUrlFormatAttr1,description,jarsURL,portNumber,serverName,type4DatasourceClassName,type4DriverClassName -v "jdbc:oracle:thin:[user]/[password]@[serverName]:[portNumber]/[connectionUrlFormatAttr1], <Database Name>,<Description>,<Jar path>,1521, <Host Name>,oracle.jdbc.xa.client.OracleXADataSource,oracle.jdbc.OracleDriver"
+#### Articles on memory utilization ####
 
-# Create JDBC security identity to access databse
-mqsisetdbparms IB9NODE -n jdbc::mySecurityIdentity -u userid -p password
 
-# Associate security identity with JDBCProvider
-mqsichangeproperties IB9NODE -c JDBCProviders -o JDBCProviderServiceName -n securityIdentity -v <SecurityIdentity>
-
-```
-
-* Operating System
-```bash
-# OS Version
-oslevel -s
-
-# CPU/Memory Related Commands
-lparstat 
-lparstat -i 
-prtconf 
-lsconf 
-nmon 
-vmstat -Iwt 2 30 
-iostat -Dl 
-vmstat -s	
-
-# List details of all volume groups with lsvg on AIX
-lsvg 
-lsvg -li 
-  
-# Operating System Logs Viewing the general system error log (AIX) 
-errpt -a | more 
-  
-# Find out Process Listening on a port
-netstat -Aan | grep <port>  # First part of the result is socket id. Run following command with socket id 
-rmsock <socket id> tcpcb 
-  
-# Maximum number of processes per user AIX
-lsattr -El sys0
-```
- * Articles on memory utilization  
-<https://www.ibm.com/developerworks/community/blogs/aixpert/entry/aix_memory_usage_or_who_is_using_the_memory_and_how20?lang=en>
+- <https://www.ibm.com/developerworks/community/blogs/aixpert/entry/aix_memory_usage_or_who_is_using_the_memory_and_how20?lang=en>
 
 ### Change Configuration Commands
 ```bash
-# Start/Stop Message broker  
-mqsistop <broker>
-mqsistart <broker>
+
 
 # Start/Stop Execution group
-mqsistopmsgflow <broker> -e <execution_group>
-mqsistartmsgflow <broker> -e <execution_group>
+mqsistopmsgflow IB9NODE -e <execution_group>
+mqsistartmsgflow IB9NODE -e <execution_group>
 
 # Start/Stop Message flow
-mqsistopmsgflow <broker> -e <execution_group> -m <message_flow>
-mqsistartmsgflow <broker> -e <execution_group> -m <message_flow>
+mqsistopmsgflow IB9NODE -e <execution_group> -m <message_flow>
+mqsistartmsgflow IB9NODE -e <execution_group> -m <message_flow>
 
 # Deploy a BAR file
-mqsideploy <broker> -e <execution_group> -a <bar_file>
+mqsideploy IB9NODE -e <execution_group> -a <bar_file>
 
 # Set DB user and Password
-mqsisetdbparms <broker> -n <dsn> -u <user> -p '<password>' 
-mqsisetdbparms <broker> -n dsn::DAN -u <user> -p '<password>' 
-mqsisetdbparms <broker> -n dsn::<dsn> -u <user> -p '<password>' 
+mqsisetdbparms IB9NODE -n <dsn> -u <user> -p '<password>' 
+mqsisetdbparms IB9NODE -n dsn::DAN -u <user> -p '<password>' 
+mqsisetdbparms IB9NODE -n dsn::<dsn> -u <user> -p '<password>' 
   
 # Set FTP credentials 
-mqsisetdbparms <broker> -n sftp::<sft_id> -u <user> -p '<password>' 
+mqsisetdbparms IB9NODE -n sftp::<sft_id> -u <user> -p '<password>' 
 
 # Enable SSL support on the broker instance 
-mqsichangeproperties <broker> -b httplistener -o HTTPListener -n enableSSLConnector -v true
+mqsichangeproperties IB9NODE -b httplistener -o HTTPListener -n enableSSLConnector -v true
 
 # Create security profile 
-mqsicreateconfigurableservice <broker> -c SecurityProfiles -o <SecurityProfileObjectName> -n authentication,authenticationConfig,mapping,authorization,propagation -v "LDAP",\"ldap://url:389/rdn?cn\","NONE","NONE",TRUE
+mqsicreateconfigurableservice IB9NODE -c SecurityProfiles -o <SecurityProfileObjectName> -n authentication,authenticationConfig,mapping,authorization,propagation -v "LDAP",\"ldap://url:389/rdn?cn\","NONE","NONE",TRUE
 
 # Configure Message Broker to serve HTTPS requests 
-mqsichangeproperties <broker> -o BrokerRegistry -n brokerKeystoreFile -v <Key Store File>
-mqsichangeproperties <Broker> -o BrokerRegistry -n brokerTruststoreFile -v <Trust Store File>
-mqsisetdbparms <Broker> -n brokerTruststore::password -u temp -p changeit
-mqsichangeproperties <Broker> -b httplistener -o HTTPListener -n enableSSLConnector -v true
-mqsichangeproperties <Broker> -b httplistener -o HTTPSConnector -n keystoreFile -v <Key Store File>
-mqsichangeproperties <Broker> -b httplistener -o HTTPSConnector -n keystorePass -v <password>
-mqsichangeproperties <Broker> -b httplistener -o HTTPConnector -n port -v <Port> 
-mqsichangeproperties <Broker> -b httplistener -o HTTPSConnector -n port -v <Port>
-mqsichangeproperties <Broker> -b httplistener -o HTTPSConnector -n clientAuth -v true
-mqsistop <Broker> 
-mqsistart <Broker>
-mqsichangeproperties <Broker> -e <EG> -o HTTPSConnector -n sslProtocol -v TLS
-mqsichangeproperties <Broker> -e <EG> -o HTTPSConnector -n explicitlySetPortNumber -v <Port>
-mqsichangeproperties <Broker> -e <EG> -o HTTPSConnector -n clientAuth -v true 
-mqsichangeproperties <Broker> -e <EG> -o HTTPSConnector -n keystoreFile -v <Key Store File>
-mqsichangeproperties <Broker> -e <EG> -o HTTPSConnector -n keystoreType -v JKS
-mqsichangeproperties <Broker> -e <EG> -o HTTPSConnector -n keystorePass -v <password>
-mqsichangeproperties <Broker> -e <EG> -o ComIbmJVMManager -n keystoreFile -v <Key Store File> 
-mqsichangeproperties <Broker> -e <EG> -o ComIbmJVMManager -n keystoreType -v JKS 
-mqsichangeproperties <Broker> -e <EG> -o ComIbmJVMManager -n keystorePass -v brokerKeystore::password 
-mqsichangeproperties <Broker> -e <EG> -o ComIbmJVMManager -n truststoreFile -v <Trust Store File>
-mqsichangeproperties <Broker> -e <EG> -o ComIbmJVMManager -n truststoreType -v JKS
-mqsichangeproperties <Broker> -e <EG> -o ComIbmJVMManager -n truststorePass -v brokerTruststore::password
-mqsireportproperties <Broker> -e <EG> -o HTTPSConnector -r
+mqsichangeproperties IB9NODE -o BrokerRegistry -n brokerKeystoreFile -v <Key Store File>
+mqsichangeproperties IB9NODE -o BrokerRegistry -n brokerTruststoreFile -v <Trust Store File>
+mqsisetdbparms IB9NODE -n brokerTruststore::password -u temp -p changeit
+mqsichangeproperties IB9NODE -b httplistener -o HTTPListener -n enableSSLConnector -v true
+mqsichangeproperties IB9NODE -b httplistener -o HTTPSConnector -n keystoreFile -v <Key Store File>
+mqsichangeproperties IB9NODE -b httplistener -o HTTPSConnector -n keystorePass -v <password>
+mqsichangeproperties IB9NODE -b httplistener -o HTTPConnector -n port -v <Port> 
+mqsichangeproperties IB9NODE -b httplistener -o HTTPSConnector -n port -v <Port>
+mqsichangeproperties IB9NODE -b httplistener -o HTTPSConnector -n clientAuth -v true
+mqsistop IB9NODE 
+mqsistart IB9NODE
+mqsichangeproperties IB9NODE -e <EG> -o HTTPSConnector -n sslProtocol -v TLS
+mqsichangeproperties IB9NODE -e <EG> -o HTTPSConnector -n explicitlySetPortNumber -v <Port>
+mqsichangeproperties IB9NODE -e <EG> -o HTTPSConnector -n clientAuth -v true 
+mqsichangeproperties IB9NODE -e <EG> -o HTTPSConnector -n keystoreFile -v <Key Store File>
+mqsichangeproperties IB9NODE -e <EG> -o HTTPSConnector -n keystoreType -v JKS
+mqsichangeproperties IB9NODE -e <EG> -o HTTPSConnector -n keystorePass -v <password>
+mqsichangeproperties IB9NODE -e <EG> -o ComIbmJVMManager -n keystoreFile -v <Key Store File> 
+mqsichangeproperties IB9NODE -e <EG> -o ComIbmJVMManager -n keystoreType -v JKS 
+mqsichangeproperties IB9NODE -e <EG> -o ComIbmJVMManager -n keystorePass -v brokerKeystore::password 
+mqsichangeproperties IB9NODE -e <EG> -o ComIbmJVMManager -n truststoreFile -v <Trust Store File>
+mqsichangeproperties IB9NODE -e <EG> -o ComIbmJVMManager -n truststoreType -v JKS
+mqsichangeproperties IB9NODE -e <EG> -o ComIbmJVMManager -n truststorePass -v brokerTruststore::password
+mqsireportproperties IB9NODE -e <EG> -o HTTPSConnector -r
   
 # Switch between Broker Wide Listener and Embedded Listener
 mqsichangeproperties MB8BROKER -e exgroup1 -o ExecutionGroup -n httpNodesUseEmbeddedListener -v false
