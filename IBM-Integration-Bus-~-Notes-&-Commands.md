@@ -1,4 +1,4 @@
-#### Basic Message Broker Commands ####
+###### Basic Message Broker Commands ######
     # Start/Stop Message broker
     mqsistop IB9NODE
     mqsistart IB9NODE
