@@ -29,27 +29,35 @@
     /var/mqsi/mqsi/components/IB9NODE/<eg_uid>/stderr 
     
 ###### List message broker environment
-    # HTTP listener properties
-    mqsireportproperties IB9NODE -b httplistener -o AllReportableEntityNames -a
-    mqsireportproperties IB9NODE -b httplistener -o HTTPListener -a
-    mqsireportproperties IB9NODE -b httplistener -o HTTPConnector -a
-    mqsireportproperties IB9NODE -b httplistener -o HTTPSConnector -a
-    
-    # HTTP connector properties at execution group level
-    mqsireportproperties IB9NODE -e default -o HTTPConnector -r
-    mqsireportproperties IB9NODE -e default -o HTTPSConnector -r
-    
     # Broker registry parameters 
     mqsireportproperties IB9NODE -o BrokerRegistry -r
     
-    # All Reportable Entities At Execution Group Level
+    # Component properties (Valid component names values are httplistener, securitycache, cachemanager or webadmin)
+    mqsireportproperties IB9NODE -b httplistener -o AllReportableEntityNames -r
+    mqsireportproperties IB9NODE -b securitycache -o AllReportableEntityNames -r
+    mqsireportproperties IB9NODE -b cachemanager -o AllReportableEntityNames -r
+    mqsireportproperties IB9NODE -b webadmin -o AllReportableEntityNames -r
+    
+    # List all configurable services
+    mqsireportproperties IB9NODE -c AllTypes -o AllReportableEntityNames -r
+    
+    # List configurable service properties (configurable service type can be ActivityLog, Aggregation, CDServer, CICSConnection, Collector, ConnectorProviders, CORBA, DataCaptureSource, DataCaptureStore, DataDestination, DecisionServiceRepository, DotNetAppDomain, EmailServer, EISProviders, FtpServer, IMSConnect, JavaClassLoader, JDBCProviders, JDEdwardsConnection, JMSProviders, MonitoringProfiles, PeopleSoftConnection, PolicySets, PolicySet Bindings, Resequence, SAPConnection, SecurityProfiles, Service Registries, SiebelConnection, SMTP, TCPIPClient, TCPIPServer, Timer, UserDefined, WXSServer)
+    mqsireportproperties IB9NODE -c <ConfigurableServiceName> -o AllReportableEntityNames -r
+    
+    # All reportable entity names at execution group level
     mqsireportproperties IB9NODE -e default -o AllReportableEntityNames -r
+    
+    # Properties for entity name at execution group level
+    mqsireportproperties IB9NODE -e default -o <EntityName> -r
     
     # JVM Properties 
     mqsireportproperties IB9NODE -e default -o ComIbmJVMManager -a
     
     # Security Profile Properties 
     mqsireportproperties IB9NODE -c SecurityProfiles -o <Security Profile Name> -r
+    
+    # List all user defined configurable service
+    mqsireportproperties IB9NODE -c UserDefined -o AllReportableEntityNames -r
 
 ###### Message broker security
     # Broker trust store file location 
@@ -75,6 +83,10 @@
     
     # Associate security identity with JDBCProvider
     mqsichangeproperties IB9NODE -c JDBCProviders -o <JDBCProviderServiceName> -n securityIdentity -v <SecurityIdentity>
+    
+    # Restart integration node
+    mqsistop IB9NODE
+    mqsistart IB9NODE
 
 ###### Operating System
     
