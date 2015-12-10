@@ -66,6 +66,18 @@
     # List Certificates in Key Store 
     keytool -list -v -keystore "<keystore file>" 
 
+###### Message broker configuration
+    # Increase JVM heap size
+    mqsichangeproperties IB9NODE -b agent -o ComIbmJVMManager -n jvmMaxHeapSize -v 1073741824
+	mqsichangeproperties IB9NODE -e EG01 -o ComIbmJVMManager -n jvmMaxHeapSize -v 1073741824
+
+	# Delete passwords associated with a data source
+	mqsisetdbparms IB9NODE -n USERDB1 -d
+
+###### Other Admin Commands
+	# Create execution group
+	mqsicreateexecutiongroup IB9NODE -e EG01
+
 ###### Setting up a JDBC provider for type 4 connections
     # List available JDBCProvider  services
     mqsireportproperties IB9NODE -c JDBCProviders -o AllReportableEntityNames -a 
@@ -206,3 +218,5 @@
  * Take backup of /var/mqsi/odbc/odbc.ini 
  * Take backup of /root/mqsi/jre16/lib/security/cacerts 
  * Take backup of broker configuration (mqsibackupbroker)
+
+
