@@ -1,39 +1,43 @@
-* Elements of message broker the logical message tree are
-  * Message
-  * LocalEnvironment - Available within same request. Life is same as life of request.
-  * Environment - Available within thread. Life is same as life of thread.
-  * ExceptionList
+## Message broker general notes
+- Elements of message broker the logical message tree are
+	1. **Message**
+	2. **LocalEnvironment** - Available within same request. Life is same as life of request.
+	3. **Environment** - Available within thread. Life is same as life of thread.
+	4. **ExceptionList**
 * Default message domain for all input nodes is BLOB.
-* Message tree when using HTTP Input node and default parser.
 * InputRoot.*[] is array of all children of InputRoot.
-* HTTP Input node properties -
-  * Advanced -> Set destination list (Selected by default)
-    * Used with RouteToLable and Route node to create different flow paths. based on HTTP method.
-      Use this option to implement REST web service.
-  * Advanced -> Label to prefix
-    With this option labels become Prefix_GET, Prefix_POST etc.
-    Use this option to avoid ambiguous label names.
-  * Advanced -> Parse query string
-    Query string parameters available in LocalEnvironment.HTTP.Input.QueryString.
-  * Parser Options -> Parse timing (On demand by default)
-    * On Demand
-    * Immediate
-    * Complete
-  * Parser Options -> Build tree using XML schema data types
-    Used to have data types in tree based on Message Set Definitions.
-  * Error Handling -> Maximum client wait time (sec)
-    Reply should go within this interval otherwise it will send an error.
-  * Validation -> Validate (None by default)
-    * None
-    * Content and Value
-    * Content
-      Note: Even if Content is selected, the SOAP, DFDL, and XMLNSC domains always perform Content and Value validation.
-  * Compute Mode Properties - 
-    * Compute mode
-    * Message - The message contains the modified OutputRoot tree, the original InputLocalEnvironment tree, and the original InputExceptionList tree.
-    * LocalEnvironment - The message contains the original InputRoot tree, the modified OutputLocalEnvironment tree, and the original InputExceptionList tree.
 
-### ESQL Basics
+## Message broker node properties
+### HTTP Input node
+* **Advanced -> Set destination list** (Selected by default)  
+    Used with RouteToLable and Route node to create different flow paths based on HTTP method.  
+    Use this option to implement REST web service.
+* **Advanced -> Label to prefix**  
+    With this option labels become Prefix\_GET, Prefix\_POST etc.  
+    Use this option to avoid ambiguous label names.
+* **Advanced -> Parse query string**  
+    Query string parameters available in LocalEnvironment.HTTP.Input.QueryString.
+* **Parser Options -> Parse timing** (On demand by default)
+    1. On Demand
+    2. Immediate
+    3. Complete
+- **Parser Options -> Build tree using XML schema data types**  
+    Used to have data types in tree based on Message Set Definitions.
+* **Error Handling -> Maximum client wait time (sec)**  
+    Reply should go within this interval otherwise it will send an error.
+* **Validation -> Validate** (None by default)
+    1. None
+    2. Content and Value
+    3. Content  
+    Note: Even if Content is selected, the SOAP, DFDL, and XMLNSC domains always perform Content and Value validation.
+### Compute node  
+* **Compute mode**
+    1. Message  
+    The message contains the modified OutputRoot tree, the original InputLocalEnvironment tree, and the original InputExceptionList tree.
+    1. LocalEnvironment  
+    The message contains the original InputRoot tree, the modified OutputLocalEnvironment tree, and the original InputExceptionList tree.
+
+## ESQL general notes
 * ESQL can be used in following built in nodes
   * Primary nodes
     * Compute node
